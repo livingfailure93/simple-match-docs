@@ -36,11 +36,11 @@
     <p class="tagline">Match-3 puzzles for Unity that are generated, solved exactly and rated.</p>
     <p class="sub-tagline">Simple Match builds a match-3 puzzle from your settings, then proves it can be won and works out
       its <strong>par</strong>, the fewest moves it takes. It makes puzzles to clear, to collect, to peel layers off or to
-      bring exit pieces down, with bonus pieces, crates, moss, countdowns, belts, portals and more, and refill levels where
+      bring exit pieces down, with bonus pieces, crates, spreading bushes, countdowns, belts, portals and more, and refill levels where
       new pieces drop in from a seeded stream. Every puzzle is rated 1 to 5 stars and can be saved as a ScriptableObject,
       exported as a PNG or SVG picture, or played in the included 3D demo, which can also tell the player when a level
       can't be won any more.</p>
-    <div class="pill">Version 1.0, by Living Failure</div>
+    <div class="pill">Version 1.1, by Living Failure</div>
       </div>
 
 
@@ -55,8 +55,8 @@
           keeps the settings and seed it was made from. Refill levels draw their new pieces from a seeded stream, so a level
           plays the same every time and can be proven too. When the generator can't give you exactly what you asked for, it
           says so in the puzzle's notes instead of quietly handing you something else.</p>
-        <p>In the editor pictures and in the demo every piece type has its own shape as well as its own colour (circle,
-          square, triangle, diamond, hexagon and plus), and every gimmick has a shape of its own, so colour-blind players can
+        <p>In the editor pictures and in the demo every piece type is a different fruit, with its own shape as well as its own
+          colour (strawberry, banana, pear, grapes, blueberry and watermelon), and every gimmick has a shape of its own, so colour-blind players can
           tell them all apart.</p>
       </div>
 
@@ -73,7 +73,7 @@
             by cell, and portals carry a falling piece elsewhere.</p></div>
           <div class="feature-card"><h4>Cascades</h4><p>Pieces that land in a line clear too, wave after wave, until nothing
             lines up. The move report records every wave.</p></div>
-          <div class="feature-card"><h4>Goals</h4><p>Clear the board, collect a number of pieces of given shapes, clear
+          <div class="feature-card"><h4>Goals</h4><p>Clear the board, collect a number of pieces of given types, clear
             every layer, or bring every exit piece down to an exit, within the move limit.</p></div>
           <div class="feature-card"><h4>Won and lost</h4><p>A move that meets the goal wins. A level is lost when the moves
             run out, a countdown reaches 0, or no swap is left.</p></div>
@@ -119,8 +119,8 @@
             pieces over it break it.</td></tr>
           <tr><td><strong>Fixed piece</strong></td><td>Pinned to its cell: it can't be swapped and never falls; only a match
             clears it.</td></tr>
-          <tr><td><strong>Type filter</strong></td><td>A cell that takes only one shape.</td></tr>
-          <tr><td><strong>Spreading</strong> (moss)</td><td>After a move that clears none of it, it takes a piece beside
+          <tr><td><strong>Type filter</strong></td><td>A cell that takes only one type of piece.</td></tr>
+          <tr><td><strong>Spreading</strong> (bushes)</td><td>After a move that clears none of it, it takes a piece beside
             it.</td></tr>
           <tr><td><strong>Countdown piece</strong></td><td>Clear it before its number of moves runs out, or the level is
             lost.</td></tr>
@@ -401,9 +401,9 @@ if (outlook.Kind == OutlookKind.CannotWin) Debug.Log("no way to win: " + outlook
             random player wins a little more often (fewer pieces to swap wrongly), so stars can drop.</td></tr>
           <tr><td><span class="k">Filters</span></td><td>A share of the safe cells filtered to their piece's type. Every
             puzzle stays solvable (random cells: 0 to 14%); par rises by 0.1 to 0.4.</td></tr>
-          <tr><td><span class="k">Spreading</span></td><td>Up to 8 moss cells (clear all, bonuses off), each kept only when
+          <tr><td><span class="k">Spreading</span></td><td>Up to 8 bushes (clear all, bonuses off), each kept only when
             the known swaps still clear the board. A puzzle keeps 3 to 4 at most. A random player wins 2 to 7 times less
-            often: moss makes puzzles harder, since every move that leaves it alone feeds it.</td></tr>
+            often: bushes make puzzles harder, since every move that leaves them alone feeds them.</td></tr>
           <tr><td><span class="k">Countdowns</span>, <span class="k">CountdownSlack</span></td><td>Up to 8 countdown pieces,
             each given the move the known win clears it on, plus 0 to 3 moves of slack. With no slack they make puzzles much
             harder (random players win 2 to 20 times less often); one move of slack mostly takes that away.</td></tr>
@@ -425,7 +425,7 @@ if (outlook.Kind == OutlookKind.CannotWin) Debug.Log("no way to win: " + outlook
           reshuffles (the same pieces, no line, a swap guaranteed). Goals: Collect (0 = a third of the board's cells),
           ClearLayers, or ExitAll with <span class="k">ExitDrops</span> exit pieces dropping in (1 to 8, at most 2 on the
           board at once). Clear all can't be met with refills and becomes Collect. Bonus pieces on or off. Crates, fixed
-          pieces, filters, moss, countdowns, exit pieces and belts are switched off on refill levels.</p>
+          pieces, filters, bushes, countdowns, exit pieces and belts are switched off on refill levels.</p>
         <p>Par is proven over the stream; the stars come from how often 400 seeded half-greedy players win within the move
           limit (par plus <span class="k">RefillMoveSlack</span>, default 2: more moves to spare make a level easier, and
           its stars say so). Measured: par is proven on almost every level up to 8 x 8 with 5 types, in up to about 7 s; a
@@ -473,7 +473,7 @@ if (outlook.Kind == OutlookKind.CannotWin) Debug.Log("no way to win: " + outlook
         <p>27 presets in the window's <strong>Presets</strong> menu (<span class="k">MatchPresets.All</span>), each measured
           on 24 seeds, with its par and stars in its description:</p>
         <ul>
-          <li><strong>Puzzles</strong>: First puzzle (5 x 5, 3 shapes), Small, Medium, Large (9 x 9, 5 shapes).</li>
+          <li><strong>Puzzles</strong>: First puzzle (5 x 5, 3 piece types), Small, Medium, Large (9 x 9, 5 piece types).</li>
           <li><strong>Difficulty</strong>: Easy, Medium, Hard, Expert (aiming for 2 to 5 stars).</li>
           <li><strong>Shapes</strong>: Diamond, Heart, Ring, Obstacles.</li>
           <li><strong>Goals</strong>: Collect.</li>
@@ -597,7 +597,7 @@ foreach (var note in m.Notes) Debug.Log(note);</code></pre>
         </table>
         <p><span class="k">MatchBoard</span> holds what never changes in play (size, types, blocked cells, filters, exits,
           portals, belts, gravity, spawners, bonuses on); <span class="k">MatchState</span> holds what does (the pieces,
-          layers, crates, fixed pieces, moss, countdowns, the refill stream, what has been collected).
+          layers, crates, fixed pieces, bushes, countdowns, the refill stream, what has been collected).
           <span class="k">MatchState.Clone()</span> copies a position.</p>
       </div>
 
@@ -607,7 +607,7 @@ foreach (var note in m.Notes) Debug.Log(note);</code></pre>
         <table>
           <tr><th>Member</th><th>What it does</th></tr>
           <tr><td><span class="k">TrySwap(board, state, a, b, out report, out reason)</span></td><td>Make a swap and resolve
-            every wave (cascades, bonus pieces, gimmicks, belts, moss, countdowns, refills, a reshuffle). False, with the
+            every wave (cascades, bonus pieces, gimmicks, belts, bushes, countdowns, refills, a reshuffle). False, with the
             reason in words and nothing changed, when it isn't allowed.</td></tr>
           <tr><td><span class="k">Refusal(board, state, a, b)</span></td><td>Why a swap isn't allowed, or null: not
             neighbours, an empty or blocked cell, the same type, a fixed piece or filter, no match made.</td></tr>
@@ -640,7 +640,7 @@ bool Play(int a, int b)
         <h2 id="api-reference-trace">Moves, waves and beats</h2>
         <p>A <span class="k">MoveReport</span> says what a move did. <span class="k">Steps</span> holds one
           <span class="k">CascadeStep</span> per wave: the groups matched, the cells cleared, the bonus pieces made
-          (<span class="k">Made</span>) and fired (<span class="k">Fired</span>), the layers, crates and moss hit, the exit
+          (<span class="k">Made</span>) and fired (<span class="k">Fired</span>), the layers, crates and bushes hit, the exit
           pieces that left, the new pieces dropped in. The report also has <span class="k">Cleared</span>,
           <span class="k">Combo</span>, <span class="k">CascadeDepth</span>, <span class="k">SpreadTo</span>,
           <span class="k">Exploded</span> and <span class="k">Reshuffled</span>.</p>
@@ -753,13 +753,13 @@ else
           <tr><td><span class="k">MatchExport.Png(m, options)</span>, <span class="k">Svg(m, options)</span>,
             <span class="k">Pixels(...)</span></td><td>A picture of the puzzle (<span class="k">ExportOptions</span>:
             <span class="k">Size</span>, <span class="k">Style</span>, <span class="k">Step</span> for a position along the
-            solution, <span class="k">Goal</span> line, <span class="k">Legend</span>). Styles: AsShown (colour and shape), Printable (black on white, shape alone) and AnswerKey, which numbers the
+            solution, <span class="k">Goal</span> line, <span class="k">Legend</span>). Styles: AsShown (in colour), Printable (black on white, shape alone) and AnswerKey, which numbers the
             solution's swaps on the board.</td></tr>
           <tr><td><span class="k">MatchExport.StateAt(m, step)</span></td><td>The position after the first steps of the
             solution.</td></tr>
           <tr><td><span class="k">MatchExport.TypeRgb(type)</span>, <span class="k">TypeShapes</span>,
-            <span class="k">ShapeParts(type)</span></td><td>Each type's colour, its shape in words, and its outline (the demo
-            extrudes these).</td></tr>
+            <span class="k">ShapeParts(type)</span></td><td>Each type's colour, its name (the fruit it is drawn as), and the body of its
+            picture as convex outlines.</td></tr>
           <tr><td><span class="k">MatchNarration.GoalSentence(m)</span></td><td>"clear the board in 5 moves".</td></tr>
           <tr><td><span class="k">MatchNarration.Frames(m)</span></td><td>The start and each move of the solution, with a
             caption ("Move 2: swap (3, 1) and (3, 2) - clears 6 pieces in 2 waves, makes a Line clear (row).").</td></tr>
@@ -864,8 +864,8 @@ System.IO.File.WriteAllBytes("puzzle.png", png);</code></pre>
           <li><strong>Endless</strong>: pick the kind and the difficulty (1 to 5 stars) and press Play. A brand new puzzle is
             made to order on a background thread (on WebGL, which has no threads, straight away). <strong>New puzzle</strong>
             on the win panel makes another to the same order.</li>
-          <li><strong>Level Pack</strong>: the mode's levels as numbered buttons, grey to do, the mode's colour solved, gold
-            solved on par. Play starts the first level not yet solved. The best moves per level are kept (in PlayerPrefs:
+          <li><strong>Level Pack</strong>: the mode's levels as numbered buttons, pale to do, the mode's colour solved, and a
+            star on the ones solved on par. Play starts the first level not yet solved. The best moves per level are kept (in PlayerPrefs:
             <span class="k">MatchPackProgress</span>), and the win panel says "Level complete!" or how you did against your
             best. <strong>Next level</strong> goes on.</li>
         </ul>
@@ -880,7 +880,7 @@ System.IO.File.WriteAllBytes("puzzle.png", png);</code></pre>
           <tr><td><strong>Clear</strong></td><td>Square or shaped (a diamond, heart or ring) boards: clear every piece.</td></tr>
           <tr><td><strong>Bonus Pieces</strong></td><td>Clear the board or collect, with bonus pieces (collect goes up to 4
             stars).</td></tr>
-          <tr><td><strong>Gimmicks</strong></td><td>Layers, crates, fixed pieces, filters, moss, countdowns, exits or
+          <tr><td><strong>Gimmicks</strong></td><td>Layers, crates, fixed pieces, filters, bushes, countdowns, exits or
             belts.</td></tr>
           <tr><td><strong>Refill</strong></td><td>Classic match-3 with new pieces dropping in: collect, clear layers, or bring
             down the exit pieces that drop in.</td></tr>
@@ -1018,9 +1018,9 @@ game.Begin(puzzle);</code></pre>
         <p>The stars come from how often a player swapping at random (on refill levels, a half-greedy player) wins within the
           move limit. Some settings can't reach every star:</p>
         <ul>
-          <li><strong>Small boards</strong> make easy puzzles. Measured on the presets: 5 x 5 with 3 shapes rates 1 to 3
-            stars (mostly 2), 6 x 6 with 4 shapes 1 to 4, and 7 x 7 with 4 shapes mostly 4 to 5. For 4 or 5 stars use a
-            bigger board, more lines or more shapes, or a gimmick that makes puzzles harder (spreading, countdowns with no
+          <li><strong>Small boards</strong> make easy puzzles. Measured on the presets: 5 x 5 with 3 piece types rates 1 to 3
+            stars (mostly 2), 6 x 6 with 4 piece types 1 to 4, and 7 x 7 with 4 piece types mostly 4 to 5. For 4 or 5 stars use a
+            bigger board, more lines or more piece types, or a gimmick that makes puzzles harder (spreading, countdowns with no
             slack, belts).</li>
           <li><strong>Moves to spare</strong> make a puzzle easier, so its stars drop: on collect goals and refill levels
             this setting decides much of the difficulty.</li>
@@ -1037,12 +1037,12 @@ game.Begin(puzzle);</code></pre>
           empty is next to a match of this puzzle's swaps, so it has none. A taller board leaves more room above the pieces".
           What helps:</p>
         <ul>
-          <li><strong>Crates, moss, exit pieces</strong> need empty room above the pieces: a taller board, fewer lines, or
+          <li><strong>Crates, bushes, exit pieces</strong> need empty room above the pieces: a taller board, fewer lines, or
             Fit off. They are for clear-all puzzles without bonus pieces (exit pieces also for ExitAll); a dealt bonus board is
             full, so it has none.</li>
           <li><strong>Spreading</strong> keeps 3 to 4 cells at most; GenerateVerified tries more seeds when a puzzle got
             none.</li>
-          <li><strong>Refill levels</strong> switch off crates, fixed pieces, filters, moss, countdowns, exit pieces and
+          <li><strong>Refill levels</strong> switch off crates, fixed pieces, filters, bushes, countdowns, exit pieces and
             belts.</li>
         </ul>
       </div>
@@ -1051,18 +1051,18 @@ game.Begin(puzzle);</code></pre>
         <h2 id="troubleshooting-budget">"The solver's state budget ran out"</h2>
         <p>The solver searched as many positions as <strong>State budget</strong> (under Advanced) allows without finishing.
           The generator never accepts such a puzzle as proven; it tries another seed. Raise the budget, or make the puzzle
-          smaller: fewer lines (up to 12 are proven in under 0.3 s), fewer shapes on a bonus board, or a smaller board.</p>
+          smaller: fewer lines (up to 12 are proven in under 0.3 s), fewer piece types on a bonus board, or a smaller board.</p>
       </div>
 
       <div class="section">
         <h2 id="troubleshooting-slow">Generation feels slow</h2>
         <p>Measured times for one puzzle, proof and odds included: built puzzles up to 12 lines well under a second, 13 to 15
-          lines 1 to 10 s; bonus boards 6 x 6 up to about 1 s, 7 x 7 with 5 shapes 1 to 3 s, 7 x 7 with 4 shapes about 14 s;
+          lines 1 to 10 s; bonus boards 6 x 6 up to about 1 s, 7 x 7 with 5 piece types 1 to 3 s, 7 x 7 with 4 piece types about 14 s;
           refill levels mostly a few seconds, large or hard ones 10 to 30 s. A star target multiplies that by the seeds it
           takes to hit.</p>
         <p>Generation runs on a background thread, so the editor stays usable. Set <strong>Time limit (s)</strong> and a
-          puzzle that takes longer is listed as not made, and Cancel stops at once. For bonus boards, 5 shapes are faster than
-          4 (more shapes, fewer matches to search).</p>
+          puzzle that takes longer is listed as not made, and Cancel stops at once. For bonus boards, 5 piece types are faster than
+          4 (more piece types, fewer matches to search).</p>
       </div>
 
       <div class="section">
@@ -1165,11 +1165,11 @@ game.Begin(puzzle);</code></pre>
         <h2 id="about-about">About Simple Match</h2>
         <p>Simple Match is a match-3 puzzle generator for Unity, made by <strong>Living Failure</strong>. It builds puzzles
           to clear the board, collect pieces, peel layers off or bring exit pieces down, with bonus pieces and combos, crates,
-          fixed pieces, type filters, spreading moss, countdowns, conveyor belts, and refill levels where new pieces drop in
+          fixed pieces, type filters, spreading bushes, countdowns, conveyor belts, and refill levels where new pieces drop in
           from a seeded stream. Then it solves each puzzle exactly, stamps it with its proven par and a 1 to 5 star difficulty,
           and stores it as a ScriptableObject or exports it as a picture. A complete 3D demo with 48 levels, built entirely in
           code, is included, and it can tell the player when a level can't be won any more.</p>
-        <p class="muted">Version 1.0, made and tested with Unity 6000.6 in URP, HDRP and the Built-in pipeline.</p>
+        <p class="muted">Version 1.1, made and tested with Unity 6000.6 in URP, HDRP and the Built-in pipeline.</p>
       </div>
 
       <div class="section">

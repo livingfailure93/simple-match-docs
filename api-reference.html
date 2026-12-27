@@ -140,7 +140,7 @@ foreach (var note in m.Notes) Debug.Log(note);</code></pre>
         </table>
         <p><span class="k">MatchBoard</span> holds what never changes in play (size, types, blocked cells, filters, exits,
           portals, belts, gravity, spawners, bonuses on); <span class="k">MatchState</span> holds what does (the pieces,
-          layers, crates, fixed pieces, moss, countdowns, the refill stream, what has been collected).
+          layers, crates, fixed pieces, bushes, countdowns, the refill stream, what has been collected).
           <span class="k">MatchState.Clone()</span> copies a position.</p>
       </div>
 
@@ -150,7 +150,7 @@ foreach (var note in m.Notes) Debug.Log(note);</code></pre>
         <table>
           <tr><th>Member</th><th>What it does</th></tr>
           <tr><td><span class="k">TrySwap(board, state, a, b, out report, out reason)</span></td><td>Make a swap and resolve
-            every wave (cascades, bonus pieces, gimmicks, belts, moss, countdowns, refills, a reshuffle). False, with the
+            every wave (cascades, bonus pieces, gimmicks, belts, bushes, countdowns, refills, a reshuffle). False, with the
             reason in words and nothing changed, when it isn't allowed.</td></tr>
           <tr><td><span class="k">Refusal(board, state, a, b)</span></td><td>Why a swap isn't allowed, or null: not
             neighbours, an empty or blocked cell, the same type, a fixed piece or filter, no match made.</td></tr>
@@ -183,7 +183,7 @@ bool Play(int a, int b)
         <h2 id="trace">Moves, waves and beats</h2>
         <p>A <span class="k">MoveReport</span> says what a move did. <span class="k">Steps</span> holds one
           <span class="k">CascadeStep</span> per wave: the groups matched, the cells cleared, the bonus pieces made
-          (<span class="k">Made</span>) and fired (<span class="k">Fired</span>), the layers, crates and moss hit, the exit
+          (<span class="k">Made</span>) and fired (<span class="k">Fired</span>), the layers, crates and bushes hit, the exit
           pieces that left, the new pieces dropped in. The report also has <span class="k">Cleared</span>,
           <span class="k">Combo</span>, <span class="k">CascadeDepth</span>, <span class="k">SpreadTo</span>,
           <span class="k">Exploded</span> and <span class="k">Reshuffled</span>.</p>
@@ -296,13 +296,13 @@ else
           <tr><td><span class="k">MatchExport.Png(m, options)</span>, <span class="k">Svg(m, options)</span>,
             <span class="k">Pixels(...)</span></td><td>A picture of the puzzle (<span class="k">ExportOptions</span>:
             <span class="k">Size</span>, <span class="k">Style</span>, <span class="k">Step</span> for a position along the
-            solution, <span class="k">Goal</span> line, <span class="k">Legend</span>). Styles: AsShown (colour and shape), Printable (black on white, shape alone) and AnswerKey, which numbers the
+            solution, <span class="k">Goal</span> line, <span class="k">Legend</span>). Styles: AsShown (in colour), Printable (black on white, shape alone) and AnswerKey, which numbers the
             solution's swaps on the board.</td></tr>
           <tr><td><span class="k">MatchExport.StateAt(m, step)</span></td><td>The position after the first steps of the
             solution.</td></tr>
           <tr><td><span class="k">MatchExport.TypeRgb(type)</span>, <span class="k">TypeShapes</span>,
-            <span class="k">ShapeParts(type)</span></td><td>Each type's colour, its shape in words, and its outline (the demo
-            extrudes these).</td></tr>
+            <span class="k">ShapeParts(type)</span></td><td>Each type's colour, its name (the fruit it is drawn as), and the body of its
+            picture as convex outlines.</td></tr>
           <tr><td><span class="k">MatchNarration.GoalSentence(m)</span></td><td>"clear the board in 5 moves".</td></tr>
           <tr><td><span class="k">MatchNarration.Frames(m)</span></td><td>The start and each move of the solution, with a
             caption ("Move 2: swap (3, 1) and (3, 2) - clears 6 pieces in 2 waves, makes a Line clear (row).").</td></tr>

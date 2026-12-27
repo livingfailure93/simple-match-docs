@@ -30,11 +30,11 @@
     <p class="tagline">Match-3 puzzles for Unity that are generated, solved exactly and rated.</p>
     <p class="sub-tagline">Simple Match builds a match-3 puzzle from your settings, then proves it can be won and works out
       its <strong>par</strong>, the fewest moves it takes. It makes puzzles to clear, to collect, to peel layers off or to
-      bring exit pieces down, with bonus pieces, crates, moss, countdowns, belts, portals and more, and refill levels where
+      bring exit pieces down, with bonus pieces, crates, spreading bushes, countdowns, belts, portals and more, and refill levels where
       new pieces drop in from a seeded stream. Every puzzle is rated 1 to 5 stars and can be saved as a ScriptableObject,
       exported as a PNG or SVG picture, or played in the included 3D demo, which can also tell the player when a level
       can't be won any more.</p>
-    <div class="pill">Version 1.0, by Living Failure</div>
+    <div class="pill">Version 1.1, by Living Failure</div>
   </div>
 
   <div class="page-layout">
@@ -63,8 +63,8 @@
           keeps the settings and seed it was made from. Refill levels draw their new pieces from a seeded stream, so a level
           plays the same every time and can be proven too. When the generator can't give you exactly what you asked for, it
           says so in the puzzle's notes instead of quietly handing you something else.</p>
-        <p>In the editor pictures and in the demo every piece type has its own shape as well as its own colour (circle,
-          square, triangle, diamond, hexagon and plus), and every gimmick has a shape of its own, so colour-blind players can
+        <p>In the editor pictures and in the demo every piece type is a different fruit, with its own shape as well as its own
+          colour (strawberry, banana, pear, grapes, blueberry and watermelon), and every gimmick has a shape of its own, so colour-blind players can
           tell them all apart.</p>
       </div>
 
@@ -81,7 +81,7 @@
             by cell, and portals carry a falling piece elsewhere.</p></div>
           <div class="feature-card"><h4>Cascades</h4><p>Pieces that land in a line clear too, wave after wave, until nothing
             lines up. The move report records every wave.</p></div>
-          <div class="feature-card"><h4>Goals</h4><p>Clear the board, collect a number of pieces of given shapes, clear
+          <div class="feature-card"><h4>Goals</h4><p>Clear the board, collect a number of pieces of given types, clear
             every layer, or bring every exit piece down to an exit, within the move limit.</p></div>
           <div class="feature-card"><h4>Won and lost</h4><p>A move that meets the goal wins. A level is lost when the moves
             run out, a countdown reaches 0, or no swap is left.</p></div>
@@ -127,8 +127,8 @@
             pieces over it break it.</td></tr>
           <tr><td><strong>Fixed piece</strong></td><td>Pinned to its cell: it can't be swapped and never falls; only a match
             clears it.</td></tr>
-          <tr><td><strong>Type filter</strong></td><td>A cell that takes only one shape.</td></tr>
-          <tr><td><strong>Spreading</strong> (moss)</td><td>After a move that clears none of it, it takes a piece beside
+          <tr><td><strong>Type filter</strong></td><td>A cell that takes only one type of piece.</td></tr>
+          <tr><td><strong>Spreading</strong> (bushes)</td><td>After a move that clears none of it, it takes a piece beside
             it.</td></tr>
           <tr><td><strong>Countdown piece</strong></td><td>Clear it before its number of moves runs out, or the level is
             lost.</td></tr>

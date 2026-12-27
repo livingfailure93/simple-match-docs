@@ -81,9 +81,9 @@
         <p>The stars come from how often a player swapping at random (on refill levels, a half-greedy player) wins within the
           move limit. Some settings can't reach every star:</p>
         <ul>
-          <li><strong>Small boards</strong> make easy puzzles. Measured on the presets: 5 x 5 with 3 shapes rates 1 to 3
-            stars (mostly 2), 6 x 6 with 4 shapes 1 to 4, and 7 x 7 with 4 shapes mostly 4 to 5. For 4 or 5 stars use a
-            bigger board, more lines or more shapes, or a gimmick that makes puzzles harder (spreading, countdowns with no
+          <li><strong>Small boards</strong> make easy puzzles. Measured on the presets: 5 x 5 with 3 piece types rates 1 to 3
+            stars (mostly 2), 6 x 6 with 4 piece types 1 to 4, and 7 x 7 with 4 piece types mostly 4 to 5. For 4 or 5 stars use a
+            bigger board, more lines or more piece types, or a gimmick that makes puzzles harder (spreading, countdowns with no
             slack, belts).</li>
           <li><strong>Moves to spare</strong> make a puzzle easier, so its stars drop: on collect goals and refill levels
             this setting decides much of the difficulty.</li>
@@ -100,12 +100,12 @@
           empty is next to a match of this puzzle's swaps, so it has none. A taller board leaves more room above the pieces".
           What helps:</p>
         <ul>
-          <li><strong>Crates, moss, exit pieces</strong> need empty room above the pieces: a taller board, fewer lines, or
+          <li><strong>Crates, bushes, exit pieces</strong> need empty room above the pieces: a taller board, fewer lines, or
             Fit off. They are for clear-all puzzles without bonus pieces (exit pieces also for ExitAll); a dealt bonus board is
             full, so it has none.</li>
           <li><strong>Spreading</strong> keeps 3 to 4 cells at most; GenerateVerified tries more seeds when a puzzle got
             none.</li>
-          <li><strong>Refill levels</strong> switch off crates, fixed pieces, filters, moss, countdowns, exit pieces and
+          <li><strong>Refill levels</strong> switch off crates, fixed pieces, filters, bushes, countdowns, exit pieces and
             belts.</li>
         </ul>
       </div>
@@ -114,18 +114,18 @@
         <h2 id="budget">"The solver's state budget ran out"</h2>
         <p>The solver searched as many positions as <strong>State budget</strong> (under Advanced) allows without finishing.
           The generator never accepts such a puzzle as proven; it tries another seed. Raise the budget, or make the puzzle
-          smaller: fewer lines (up to 12 are proven in under 0.3 s), fewer shapes on a bonus board, or a smaller board.</p>
+          smaller: fewer lines (up to 12 are proven in under 0.3 s), fewer piece types on a bonus board, or a smaller board.</p>
       </div>
 
       <div class="section">
         <h2 id="slow">Generation feels slow</h2>
         <p>Measured times for one puzzle, proof and odds included: built puzzles up to 12 lines well under a second, 13 to 15
-          lines 1 to 10 s; bonus boards 6 x 6 up to about 1 s, 7 x 7 with 5 shapes 1 to 3 s, 7 x 7 with 4 shapes about 14 s;
+          lines 1 to 10 s; bonus boards 6 x 6 up to about 1 s, 7 x 7 with 5 piece types 1 to 3 s, 7 x 7 with 4 piece types about 14 s;
           refill levels mostly a few seconds, large or hard ones 10 to 30 s. A star target multiplies that by the seeds it
           takes to hit.</p>
         <p>Generation runs on a background thread, so the editor stays usable. Set <strong>Time limit (s)</strong> and a
-          puzzle that takes longer is listed as not made, and Cancel stops at once. For bonus boards, 5 shapes are faster than
-          4 (more shapes, fewer matches to search).</p>
+          puzzle that takes longer is listed as not made, and Cancel stops at once. For bonus boards, 5 piece types are faster than
+          4 (more piece types, fewer matches to search).</p>
       </div>
 
       <div class="section">

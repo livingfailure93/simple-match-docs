@@ -4,7 +4,7 @@
 
 Simple Match builds a match-3 puzzle from your settings, then proves it can be won and works out its **par**, the fewest
 moves it takes. It makes puzzles to clear the board, collect pieces, peel layers off or bring exit pieces down, with bonus
-pieces, crates, moss, countdowns, belts, portals and more, and refill levels where new pieces drop in from a seeded stream.
+pieces, crates, spreading bushes, countdowns, belts, portals and more, and refill levels where new pieces drop in from a seeded stream.
 Every puzzle is rated 1 to 5 stars and can be saved as a ScriptableObject, exported as a PNG or SVG picture, or played in the
 included 3D demo, which can also tell the player when a level can't be won any more.
 
@@ -25,15 +25,15 @@ that touch clear as one group, so an L, a T or a plus is one match. Four in a li
 | **Layered cells** | 1 to 3 layers under the piece; each match on the cell takes one off. |
 | **Breakables** (crates) | fill their cell; 1 to 3 hits from matches beside them or bonus pieces over them. |
 | **Fixed pieces** | can't be swapped and never fall; only a match clears them. |
-| **Type filters** | a cell that takes only one shape. |
-| **Spreading** (moss) | after a move that clears none of it, it takes a piece beside it. |
+| **Type filters** | a cell that takes only one type of piece. |
+| **Spreading** (bushes) | after a move that clears none of it, it takes a piece beside it. |
 | **Countdown pieces** | clear them before their moves run out, or the level is lost. |
 | **Exit pieces** | never match; bring them down onto an exit and they leave. |
 | **Conveyor belts** | after every move they carry their pieces one cell along. |
 | **Portals, gravity** | a falling piece comes out somewhere else; cells that fall up, left or right. |
 | **Spawners** | refill levels: new pieces drop in only from spawner cells. |
 
-Goals: **clear the board**, **collect** pieces of given shapes, **clear every layer**, or **bring every exit piece down**,
+Goals: **clear the board**, **collect** pieces of given types, **clear every layer**, or **bring every exit piece down**,
 within a move limit (par plus the moves to spare you choose). Every piece type and every gimmick has its own shape as well
 as its colour, in the pictures and in the demo, so colour-blind players can tell them apart.
 
@@ -107,7 +107,7 @@ opens on a welcome screen, then four modes:
 |---|---|
 | **Clear** | Clear the whole board, on square or shaped boards. |
 | **Bonus Pieces** | Make bonus pieces and set them off, to clear the board or collect. |
-| **Gimmicks** | Layers, crates, fixed pieces, filters, moss, countdowns, exits or belts. |
+| **Gimmicks** | Layers, crates, fixed pieces, filters, spreading bushes, countdowns, exits or belts. |
 | **Refill** | Classic match-3 with new pieces dropping in: collect, clear layers or bring exit pieces down. |
 
 Each mode has **Endless** puzzles made to order (its kind and a difficulty of 1 to 5 stars), and a **Level Pack** that

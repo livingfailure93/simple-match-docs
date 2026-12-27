@@ -4,6 +4,39 @@ All notable changes to this package.
 
 ---
 
+## [1.1.0]
+
+### Changed
+
+- **A new look for the demo: a picnic.** The pieces are fruit (strawberry, banana, pear, grapes, blueberry and watermelon)
+  on a wooden tray with cocoa cells, over a red checked cloth. Layers are napkins, breakables are fruit crates, spreading
+  cells are bushes, obstacles are loaves of bread and exit pieces are picnic baskets. The menus are cream panels with real
+  stars for the difficulty and the rating. Puzzles, seeds and saved level progress are unchanged.
+- **The generator's pictures match.** The window, the inspectors, the PNG and SVG exports and the demo's mode cards draw the
+  same fruit. Printable tells every fruit apart in black and white.
+- **Words follow the look.** Goals and captions name the fruit ("collect 9 strawberries"), and moss is called a bush. In the
+  Generate window, Shapes is now called Piece types.
+- **For your code:** nothing is renamed. `MatchExport.TypeShapes` now holds the fruit names and `TypeRgb` the fruit colours,
+  and `Outline` can curve inwards, so use `ShapeParts` when you need convex pieces.
+
+### Fixed
+
+- **A message stays with its board.** One such as "The swap makes no match." could still show on the next puzzle.
+- **The demo no longer turns white in HDRP.** If its scene had been open in the editor before you pressed Play, HDRP had
+  already made the light far too bright, and the demo made it brighter still. The demo now sets the light's brightness
+  itself. Built-in and URP were never affected.
+- **The Generate window fits its space.** The settings column was wider than the window had planned for, which could push
+  the right edge of the puzzle, with its Copy seed button, out of view.
+- **The whole board is in view.** In the Generate window the picture filled the width, so the lower rows of most boards were
+  below the edge. It now fits the height too, and Zoom still enlarges it.
+- **You can always reach the next puzzle.** In a narrow Inspector a long title pushed the ▶ button of a pack out of view.
+- **The box for a typed shape grows with it.** It showed only the first few rows of a bigger shape.
+- **Verify and Re-roll in the puzzle inspector leave the layout alone.** Their dialog or progress bar could make Unity log
+  a layout error.
+- **Cancelling Re-roll > Fallbacks says nothing more.** It used to claim that no fallback puzzles were found.
+
+---
+
 ## [1.0.0]
 
 First release.

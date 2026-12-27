@@ -140,9 +140,9 @@
             random player wins a little more often (fewer pieces to swap wrongly), so stars can drop.</td></tr>
           <tr><td><span class="k">Filters</span></td><td>A share of the safe cells filtered to their piece's type. Every
             puzzle stays solvable (random cells: 0 to 14%); par rises by 0.1 to 0.4.</td></tr>
-          <tr><td><span class="k">Spreading</span></td><td>Up to 8 moss cells (clear all, bonuses off), each kept only when
+          <tr><td><span class="k">Spreading</span></td><td>Up to 8 bushes (clear all, bonuses off), each kept only when
             the known swaps still clear the board. A puzzle keeps 3 to 4 at most. A random player wins 2 to 7 times less
-            often: moss makes puzzles harder, since every move that leaves it alone feeds it.</td></tr>
+            often: bushes make puzzles harder, since every move that leaves them alone feeds them.</td></tr>
           <tr><td><span class="k">Countdowns</span>, <span class="k">CountdownSlack</span></td><td>Up to 8 countdown pieces,
             each given the move the known win clears it on, plus 0 to 3 moves of slack. With no slack they make puzzles much
             harder (random players win 2 to 20 times less often); one move of slack mostly takes that away.</td></tr>
@@ -164,7 +164,7 @@
           reshuffles (the same pieces, no line, a swap guaranteed). Goals: Collect (0 = a third of the board's cells),
           ClearLayers, or ExitAll with <span class="k">ExitDrops</span> exit pieces dropping in (1 to 8, at most 2 on the
           board at once). Clear all can't be met with refills and becomes Collect. Bonus pieces on or off. Crates, fixed
-          pieces, filters, moss, countdowns, exit pieces and belts are switched off on refill levels.</p>
+          pieces, filters, bushes, countdowns, exit pieces and belts are switched off on refill levels.</p>
         <p>Par is proven over the stream; the stars come from how often 400 seeded half-greedy players win within the move
           limit (par plus <span class="k">RefillMoveSlack</span>, default 2: more moves to spare make a level easier, and
           its stars say so). Measured: par is proven on almost every level up to 8 x 8 with 5 types, in up to about 7 s; a
@@ -212,7 +212,7 @@
         <p>27 presets in the window's <strong>Presets</strong> menu (<span class="k">MatchPresets.All</span>), each measured
           on 24 seeds, with its par and stars in its description:</p>
         <ul>
-          <li><strong>Puzzles</strong>: First puzzle (5 x 5, 3 shapes), Small, Medium, Large (9 x 9, 5 shapes).</li>
+          <li><strong>Puzzles</strong>: First puzzle (5 x 5, 3 piece types), Small, Medium, Large (9 x 9, 5 piece types).</li>
           <li><strong>Difficulty</strong>: Easy, Medium, Hard, Expert (aiming for 2 to 5 stars).</li>
           <li><strong>Shapes</strong>: Diamond, Heart, Ring, Obstacles.</li>
           <li><strong>Goals</strong>: Collect.</li>
